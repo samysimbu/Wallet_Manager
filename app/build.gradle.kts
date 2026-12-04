@@ -1,33 +1,54 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
 
+// Release signing credentials stay outside version control. See keystore.properties.example.
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.inputStream().use { load(it) }
+    }
+}
+val releaseStoreFile = keystoreProperties.getProperty("storeFile") ?: System.getenv("WALLET_STORE_FILE")
+val releaseStorePassword = keystoreProperties.getProperty("storePassword") ?: System.getenv("WALLET_STORE_PASSWORD")
+val releaseKeyAlias = keystoreProperties.getProperty("keyAlias") ?: System.getenv("WALLET_KEY_ALIAS") ?: "wallet"
+val releaseKeyPassword = keystoreProperties.getProperty("keyPassword") ?: System.getenv("WALLET_KEY_PASSWORD")
+val hasReleaseSigning = !releaseStoreFile.isNullOrBlank() &&
+    !releaseStorePassword.isNullOrBlank() &&
+    !releaseKeyPassword.isNullOrBlank()
+
 android {
-    namespace = "com.example.walletmanager"
+    namespace = "com.meenakshilab.walletmanager"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.example.walletmanager"
+        applicationId = "com.meenakshilab.walletmanager"
         minSdk = 28
         //noinspection EditedTargetSdkVersion
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 20260001
+        versionName = "2026.0001"
     }
 
     signingConfigs {
-        create("release") {
-            storeFile = file("wallet-release.jks")
-            storePassword = "wallet123"
-            keyAlias = "wallet"
-            keyPassword = "wallet123"
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = rootProject.file(releaseStoreFile!!)
+                storePassword = releaseStorePassword!!
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword!!
+            }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }

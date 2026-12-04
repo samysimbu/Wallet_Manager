@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Wallet Manager</title>
+<!--
+  Host this file at a public URL (for example, GitHub Pages) and paste that URL into
+  Google Play Console -> Policy and programs -> Privacy policy.
+  Before publishing, replace [INSERT DEVELOPER EMAIL] below with your real contact email.
+-->
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    max-width: 800px; margin: 0 auto; padding: 24px 20px 60px;
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #1f2937; background: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e5e7eb; background: #111827; }
+    th { background: #1f2937; }
+    tr:nth-child(even) { background: #172033; }
+    code { background: #1f2937; }
+  }
+  h1 { font-size: 1.9rem; margin-bottom: 4px; }
+  h2 { font-size: 1.25rem; margin-top: 2rem; border-bottom: 1px solid #e3e8f5; padding-bottom: 6px; }
+  .updated { color: #6b7280; font-size: .9rem; }
+  .summary { background: #eef4ff; border-left: 4px solid #4e6af3; padding: 12px 16px; border-radius: 8px; }
+  @media (prefers-color-scheme: dark) { .summary { background: #1b2740; } }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .93rem; }
+  th, td { border: 1px solid #e3e8f5; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f7f9ff; }
+  tr:nth-child(even) { background: #fafbfe; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+  li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy</h1>
+<p class="updated"><strong>App:</strong> Wallet Manager &nbsp;·&nbsp; <strong>Developer:</strong> Meenakshi Lab<br>
+Last updated: December 4, 2026</p>
+
+<p>This Privacy Policy explains what information Wallet Manager (the "app") handles, why it handles it, and what choices you have. The app is a personal finance tool for recording wallets, income and expenses, and debts. By using the app, you agree to the practices described here.</p>
+
+<div class="summary">
+<strong>In short:</strong> The information you enter stays on your device. We do not run a server, we do not receive your financial data, and we have no analytics, advertising, or crash-reporting tools. Your data leaves the device only when <em>you</em> explicitly choose to back it up, restore it, or export it to a location you select. We never sell your data.
+</div>
+
+<h2>1. Information the app handles</h2>
+<p>All of the following information is processed <strong>on your device</strong> and stored in the app's private preferences and local files:</p>
+<table>
+  <thead><tr><th>Category</th><th>Examples</th></tr></thead>
+  <tbody>
+    <tr><td>Wallet details</td><td>Wallet names, starting balances, currencies, colors, and icons you choose.</td></tr>
+    <tr><td>Transactions</td><td>Dates and times, income or expense type, amounts, categories and subcategories, and notes you write.</td></tr>
+    <tr><td>Debts and people</td><td>Names, amounts, interest rates, descriptions, places, and contact names/phone numbers you enter or pick from your contacts.</td></tr>
+    <tr><td>Images</td><td>Category icons and avatars you select from your gallery or crop inside the app. The image files are saved in the app's storage.</td></tr>
+    <tr><td>Preferences</td><td>Language, theme, text size, default currency, and the name (email address) of the Google account you choose to link for backups.</td></tr>
+    <tr><td>Backups and exports</td><td>A copy of the above, written as a database file or as CSV/Excel files to a location you select.</td></tr>
+  </tbody>
+</table>
+<p>We do not require you to create an account with us, and we do not collect any of this information on our own servers.</p>
+
+<h2>2. How the information is used</h2>
+<p>The app uses this information only to provide its features: calculating balances, displaying charts and statistics, managing categories and debts, showing the icons you chose, and creating or restoring backups at your request. We do not use your information for advertising, profiling, or automated decision-making.</p>
+
+<h2>3. Permissions the app requests</h2>
+<table>
+  <thead><tr><th>Permission</th><th>Why the app requests it</th></tr></thead>
+  <tbody>
+    <tr><td><code>READ_CONTACTS</code></td><td><strong>Optional.</strong> When you tap "Pick a contact" while adding a debt, the app reads your contacts' display names and phone numbers to fill in the contact field. It reads contacts only when you open that picker and grant permission. Your contacts are never uploaded anywhere.</td></tr>
+    <tr><td><code>GET_ACCOUNTS</code>, <code>USE_CREDENTIALS</code></td><td>Used with the Android system account chooser so you can select which Google account to associate with backups. The app reads only the account name (email address) and stores it locally. It does not sign in on your behalf or read other Google account data.</td></tr>
+    <tr><td><code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code> (Android 10 and earlier)</td><td>To save and restore local backup files in a folder named <code>WALLET MANAGER</code> on your device's shared storage.</td></tr>
+    <tr><td><code>RECORD_AUDIO</code></td><td>The app requests this permission at startup, but it does not record, store, use, or transmit audio or voice data.</td></tr>
+    <tr><td><code>INTERNET</code></td><td>Declared by the app. The app does not use it to transmit your personal or financial data; external links (such as the Google Play listing for Google Drive) are opened through the Android system.</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Backups, restore, and export</h2>
+<ul>
+  <li><strong>Google Drive.</strong> Backups to Drive use the Android Storage Access Framework and Google Drive's own file picker. You choose the destination; the app writes a file named <code>wallet manager.db</code> inside a <code>WALLET MANAGER</code> folder. The app does not use the Google Drive API or OAuth and cannot access your Drive files beyond the file or folder you select. Any data stored in your Drive is governed by <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>; we never receive a copy of it.</li>
+  <li><strong>Local backup and restore.</strong> The app can save a backup file to a folder you choose on your device and restore from a file you select.</li>
+  <li><strong>Export.</strong> You can export transactions to CSV or Excel-compatible files and choose where to save them.</li>
+  <li><strong>Android automatic backup.</strong> The app participates in Android's automatic app backup and device-to-device transfer, so your app data may be copied to the cloud or to a new device according to your device settings. You can turn this off in your device's backup settings.</li>
+</ul>
+
+<h2>5. Sharing with third parties</h2>
+<p>We do not sell, rent, or share your information with third parties for marketing or analytics. Your information is shared only in these situations:</p>
+<ul>
+  <li>With Google Drive, when you explicitly choose to back up or restore your data.</li>
+  <li>With another app or storage location, if you choose to export or share a file and pick that destination.</li>
+  <li>If required by law. Because we have no servers holding your data, there is generally nothing for us to disclose.</li>
+</ul>
+
+<h2>6. Data retention and deletion</h2>
+<ul>
+  <li>Your data stays on your device until you delete it. Use the app's Settings → Clear data options ("Clear transaction data" or "Clear all wallets") to remove data, or uninstall the app to remove all of its data.</li>
+  <li>To delete backups or exports, remove the <code>WALLET MANAGER</code> folder/file from your local storage or Google Drive, and delete any CSV/Excel files you created.</li>
+  <li>Uninstalling the app does not automatically delete backups you saved in Google Drive or in shared storage; you need to delete those yourself.</li>
+</ul>
+
+<h2>7. Security</h2>
+<p>Your information is stored locally on your device and in any backup location you choose. It is not transmitted to us (we have no servers). Backups and exported files are not encrypted by the app, so please protect your device with a screen lock and secure your Google Account. You are responsible for the safety of any backup files you save or share.</p>
+
+<h2>8. Children's privacy</h2>
+<p>Wallet Manager is not directed at children under 13, and we do not knowingly collect information from them. If you believe a child has provided personal information through the app, please contact us and we will address it.</p>
+
+<h2>9. Changes to this policy</h2>
+<p>We may update this Privacy Policy from time to time. The "Last updated" date at the top will reflect the latest version, and the updated policy will be posted at the same public URL.</p>
+
+<h2>10. Contact us</h2>
+<p>If you have questions or concerns about this policy, please contact us at:</p>
+<p><strong>Email:</strong> [INSERT DEVELOPER EMAIL]</p>
+
+</body>
+</html>

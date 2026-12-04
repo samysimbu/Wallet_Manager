@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!--
+      These two checks only report that newer library versions exist. Upgrading the
+      Compose BOM / Kotlin plugin mid-project risks breaking the build, so they are
+      intentionally silenced. Functional correctness checks remain enabled.
+    -->
+    <issue id="GradleDependency" severity="ignore" />
+    <issue id="NewerVersionAvailable" severity="ignore" />
+</lint>
